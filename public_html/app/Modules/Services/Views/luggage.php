@@ -1,0 +1,1 @@
+<?= view('Modules\Template\Views\dynamic_breadcrumb') ?>
