@@ -1,7 +1,7 @@
 <div class="cp-hero-outer">
     <section class="cp-hero-stage<?= !empty($city) ? ' cp-hero-city' : '' ?>">
         <div class="container position-relative">
-            <div class="row align-items-center">
+            <div class="row align-items-center g-4 g-lg-5">
                 <div class="col-lg-7 col-xl-6">
                     <div class="cp-hero-pill-badge mb-3 mb-lg-4">
                         <span class="cp-dot-pulse"></span>
@@ -59,6 +59,80 @@
                             <span>GPS Tracked Fleet</span>
                         </div>
                     </div>
+                </div>
+
+                <div class="col-12 col-lg-5 col-xl-5">
+                    <aside class="cp-hero-side-quote ms-lg-auto" aria-label="Free moving quote">
+                        <div class="cp-hero-side-status">
+                            <span><i class="bi bi-circle-fill"></i> Direct Coordinator Estimate</span>
+                            <span><i class="bi bi-clock-fill"></i> 15-Min Reply</span>
+                        </div>
+
+                        <div class="cp-hero-side-panel">
+                            <header class="cp-hero-side-heading">
+                                <span class="cp-hero-side-kicker">Quick Estimate</span>
+                                <h2>Get your free moving quote</h2>
+                                <p>Share a few details and we’ll send an itemized estimate.</p>
+                            </header>
+
+                            <form method="post" id="heroSideQuoteForm" class="ajax-form" data-url="<?= site_url('contacts/booking') ?>" data-result="heroSideQuoteResult">
+                                <div class="cp-hero-side-grid">
+                                    <div class="field-wrap">
+                                        <label for="heroSideName">Your Name</label>
+                                        <input type="text" id="heroSideName" name="name" placeholder="Full name">
+                                    </div>
+                                    <div class="field-wrap">
+                                        <label for="heroSidePhone">Mobile Number</label>
+                                        <input type="tel" id="heroSidePhone" name="phone" placeholder="10-digit mobile" minlength="10" maxlength="10">
+                                    </div>
+                                    <div class="field-wrap">
+                                        <label for="heroSideFrom">Moving From</label>
+                                        <input type="text" id="heroSideFrom" name="mfrom" placeholder="Origin city" value="<?= !empty($city) ? esc($city) : '' ?>">
+                                    </div>
+                                    <div class="field-wrap">
+                                        <label for="heroSideTo">Moving To</label>
+                                        <input type="text" id="heroSideTo" name="mto" placeholder="Destination city">
+                                    </div>
+                                </div>
+
+                                <fieldset class="cp-hero-side-services">
+                                    <legend>Move / Service Size</legend>
+                                    <?php $heroSideSizes = ['1 RK / 1 BHK', '2 BHK', '3 BHK', '4 BHK or villa', 'Office', 'Car or bike', 'Air / Rail cargo']; ?>
+                                    <div class="cp-hero-side-chips">
+                                        <?php foreach ($heroSideSizes as $i => $size):
+                                            $chipId = 'heroSideChip' . ($i + 1);
+                                        ?>
+                                            <div>
+                                                <input type="radio" name="service_type" id="<?= $chipId ?>" value="<?= esc($size) ?>" <?= $i === 0 ? 'checked' : '' ?>>
+                                                <label for="<?= $chipId ?>"><?= esc($size) ?></label>
+                                            </div>
+                                        <?php endforeach; ?>
+                                    </div>
+                                </fieldset>
+
+                                <div class="cp-hero-side-grid cp-hero-side-grid-bottom">
+                                    <div class="field-wrap">
+                                        <label for="heroSideDate">Moving Date <span>(optional)</span></label>
+                                        <input type="date" id="heroSideDate" name="moving_date">
+                                    </div>
+                                    <div class="field-wrap">
+                                        <label for="heroSideEmail">Email <span>(optional)</span></label>
+                                        <input type="email" id="heroSideEmail" name="email" placeholder="For written quote">
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="cp-hero-side-submit">
+                                    <span>Get my free quote</span>
+                                    <i class="bi bi-arrow-up-right"></i>
+                                </button>
+                                <div id="heroSideQuoteResult" class="cp-hero-side-result"></div>
+
+                                <p class="cp-hero-side-call">
+                                    Prefer to talk? <a href="<?= $phonehtml ?>">Call <?= esc($phone) ?></a> <span>|</span> No spam calls.
+                                </p>
+                            </form>
+                        </div>
+                    </aside>
                 </div>
             </div>
         </div>
